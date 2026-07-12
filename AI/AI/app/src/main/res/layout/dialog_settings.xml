@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="API Key"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etApiKey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="sk-xxxxxxxx" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="模型名称"
+        android:layout_marginTop="12dp"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etModel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="例: llama3-70b-8192" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Base URL"
+        android:layout_marginTop="12dp"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etBaseUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="https://api.groq.com/openai/v1" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="💡 免费模型推荐：\n• Groq: llama3-70b-8192 (Base URL: https://api.groq.com/openai/v1)\n• DeepSeek: deepseek-chat (Base URL: https://api.deepseek.com/v1)\n需自行注册获取 API Key"
+        android:textSize="12sp"
+        android:textColor="#666666" />
+</LinearLayout>

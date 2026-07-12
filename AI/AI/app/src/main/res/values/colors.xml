@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主色调 -->
+    <color name="colorPrimary">#FFB6C1</color>      <!-- 浅粉色 -->
+    <color name="colorPrimaryDark">#FF69B4</color>  <!-- 热粉色 -->
+    <color name="colorAccent">#98FB98</color>       <!-- 薄荷绿 -->
+
+    <!-- 背景 -->
+    <color name="backgroundLight">#FAFAFA</color>
+    <color name="backgroundDark">#F0F0F0</color>
+
+    <!-- 气泡 -->
+    <color name="bubbleUser">#DCF8C6</color>        <!-- 浅绿色 -->
+    <color name="bubbleBot">#FFFFFF</color>         <!-- 纯白 -->
+
+    <!-- 文字 -->
+    <color name="textUser">#333333</color>
+    <color name="textBot">#333333</color>
+    <color name="textHint">#BDBDBD</color>
+
+    <!-- 输入框边框 -->
+    <color name="inputBorder">#E0E0E0</color>
+</resources>

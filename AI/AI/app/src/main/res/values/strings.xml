@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI助手</string>
+    <string name="input_hint">输入消息...</string>
+    <string name="send">发送</string>
+    <string name="enable_accessibility">开启无障碍服务</string>
+    <string name="accessibility_enabled">已开启</string>
+    <string name="accessibility_disabled">未开启</string>
+    <string name="accessibility_service_desc">AI助手无障碍服务，用于执行屏幕操作，如打开应用、返回主页等。</string>
+
+    <!-- 智能搜索相关 -->
+    <string name="search_hint">输入关键词搜索聊天记录</string>
+    <string name="search_title">搜索消息</string>
+    <string name="no_search_results">未找到匹配的消息</string>
+</resources>
