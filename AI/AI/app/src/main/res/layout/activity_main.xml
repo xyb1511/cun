@@ -41,6 +41,15 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:tint="#FFFFFF" />
 
+        <!-- 深度思考按钮 -->
+        <ImageButton
+            android:id="@+id/thinkingButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_info_details"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:tint="#FFFFFF" />
+
         <ImageButton
             android:id="@+id/settingsButton"
             android:layout_width="48dp"

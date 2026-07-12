@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton settingsButton;
     private ImageButton clearButton;
     private ImageButton searchButton;
+    private ImageButton thinkingButton;
     private ChatListAdapter adapter;
     private List<Message> messageList = new ArrayList<>();
     private ApiClient apiClient;
@@ -59,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
         settingsButton = findViewById(R.id.settingsButton);
         clearButton = findViewById(R.id.clearButton);
         searchButton = findViewById(R.id.searchButton);
+        thinkingButton = findViewById(R.id.thinkingButton);
 
         loadingContainer = findViewById(R.id.loadingContainer);
         dot1 = findViewById(R.id.dot1);
@@ -113,6 +115,17 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showSearchDialog();
+            }
+        });
+
+        thinkingButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                deepThinkingEnabled = !deepThinkingEnabled;
+                sharedPreferences.edit().putBoolean(KEY_DEEP_THINKING, deepThinkingEnabled).apply();
+                updateThinkingButton();
+                String msg = deepThinkingEnabled ? "深度思考已开启" : "深度思考已关闭";
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -204,6 +217,17 @@ public class MainActivity extends AppCompatActivity {
         String baseUrl = sharedPreferences.getString(KEY_BASE_URL, "https://api.groq.com/openai/v1");
         deepThinkingEnabled = sharedPreferences.getBoolean(KEY_DEEP_THINKING, false);
         apiClient = new ApiClient(apiKey, model, baseUrl);
+        updateThinkingButton();
+    }
+
+    private void updateThinkingButton() {
+        if (thinkingButton != null) {
+            if (deepThinkingEnabled) {
+                thinkingButton.setColorFilter(0xFFFFD700);
+            } else {
+                thinkingButton.setColorFilter(0xFFFFFFFF);
+            }
+        }
     }
 
     private void startThinkingAnimation() {
