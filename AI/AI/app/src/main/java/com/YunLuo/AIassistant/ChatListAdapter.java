@@ -70,11 +70,11 @@ public class ChatListAdapter extends BaseAdapter {
 
         // 处理思考过程（仅 AI 消息）
         if (msg.getRole().equals("assistant")) {
-            LinearLayout thinkingContainer = convertView.findViewById(R.id.thinkingContainer);
-            TextView thinkingText = convertView.findViewById(R.id.thinkingText);
-            TextView thinkingLabel = convertView.findViewById(R.id.thinkingLabel);
-            TextView thinkingToggle = convertView.findViewById(R.id.thinkingToggle);
-            LinearLayout thinkingHeader = convertView.findViewById(R.id.thinkingHeader);
+            final LinearLayout thinkingContainer = convertView.findViewById(R.id.thinkingContainer);
+            final TextView thinkingText = convertView.findViewById(R.id.thinkingText);
+            final TextView thinkingLabel = convertView.findViewById(R.id.thinkingLabel);
+            final TextView thinkingToggle = convertView.findViewById(R.id.thinkingToggle);
+            final LinearLayout thinkingHeader = convertView.findViewById(R.id.thinkingHeader);
 
             if (thinkingContainer != null && thinkingText != null && thinkingLabel != null) {
                 if (msg.hasThinking()) {
