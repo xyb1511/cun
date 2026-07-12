@@ -73,34 +73,12 @@ public class ChatListAdapter extends BaseAdapter {
             final LinearLayout thinkingContainer = convertView.findViewById(R.id.thinkingContainer);
             final TextView thinkingText = convertView.findViewById(R.id.thinkingText);
             final TextView thinkingLabel = convertView.findViewById(R.id.thinkingLabel);
-            final TextView thinkingToggle = convertView.findViewById(R.id.thinkingToggle);
-            final LinearLayout thinkingHeader = convertView.findViewById(R.id.thinkingHeader);
 
             if (thinkingContainer != null && thinkingText != null && thinkingLabel != null) {
                 if (msg.hasThinking()) {
                     thinkingContainer.setVisibility(View.VISIBLE);
                     thinkingText.setText(msg.getThinking());
                     thinkingLabel.setText(context.getString(R.string.thinking_done));
-
-                    // 设置展开/收起切换
-                    if (thinkingHeader != null && thinkingToggle != null) {
-                        thinkingHeader.setOnClickListener(new View.OnClickListener() {
-                            private boolean isExpanded = false;
-
-                            @Override
-                            public void onClick(View v) {
-                                if (isExpanded) {
-                                    thinkingText.setVisibility(View.GONE);
-                                    thinkingToggle.setText("▼");
-                                    isExpanded = false;
-                                } else {
-                                    thinkingText.setVisibility(View.VISIBLE);
-                                    thinkingToggle.setText("▲");
-                                    isExpanded = true;
-                                }
-                            }
-                        });
-                    }
                 } else {
                     thinkingContainer.setVisibility(View.GONE);
                 }
