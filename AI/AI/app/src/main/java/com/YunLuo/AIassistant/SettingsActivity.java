@@ -18,6 +18,7 @@ public class SettingsActivity extends AppCompatActivity {
     private Button btnSave;
     private ImageView userAvatarPreview, aiAvatarPreview;
     private Switch accessibilitySwitch;
+    private Switch deepThinkingSwitch;
     private TextView statusText;
     private SharedPreferences prefs;
 
@@ -43,6 +44,7 @@ public class SettingsActivity extends AppCompatActivity {
         userAvatarPreview = findViewById(R.id.userAvatarPreview);
         aiAvatarPreview = findViewById(R.id.aiAvatarPreview);
         accessibilitySwitch = findViewById(R.id.accessibilitySwitch);
+        deepThinkingSwitch = findViewById(R.id.deepThinkingSwitch);
         statusText = findViewById(R.id.accessibilityStatus);
 
         prefs = getSharedPreferences("AIChatPrefs", Context.MODE_PRIVATE);
@@ -59,6 +61,9 @@ public class SettingsActivity extends AppCompatActivity {
         String aiAvatar = prefs.getString("ai_avatar", "ic_default_ai");
         int aiRes = getAvatarRes(aiAvatar);
         aiAvatarPreview.setImageResource(aiRes);
+
+        // 加载深度思考开关
+        deepThinkingSwitch.setChecked(prefs.getBoolean("deep_thinking", false));
 
         // 头像点击事件
         findViewById(R.id.userAvatarContainer).setOnClickListener(new View.OnClickListener() {
@@ -106,11 +111,13 @@ public class SettingsActivity extends AppCompatActivity {
                 String apiKey = etApiKey.getText().toString().trim();
                 String model = etModel.getText().toString().trim();
                 String baseUrl = etBaseUrl.getText().toString().trim();
+                boolean deepThinking = deepThinkingSwitch.isChecked();
 
                 prefs.edit()
                         .putString("api_key", apiKey)
                         .putString("model", model)
                         .putString("base_url", baseUrl)
+                        .putBoolean("deep_thinking", deepThinking)
                         .apply();
 
                 Toast.makeText(SettingsActivity.this, "设置已保存", Toast.LENGTH_SHORT).show();

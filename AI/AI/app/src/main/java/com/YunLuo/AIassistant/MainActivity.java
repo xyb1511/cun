@@ -34,11 +34,13 @@ public class MainActivity extends AppCompatActivity {
     private static final String KEY_API_KEY = "api_key";
     private static final String KEY_MODEL = "model";
     private static final String KEY_BASE_URL = "base_url";
+    private static final String KEY_DEEP_THINKING = "deep_thinking";
 
     private View loadingContainer;
     private TextView dot1, dot2, dot3;
     private Handler dotHandler = new Handler();
     private boolean isAnimating = false;
+    private boolean deepThinkingEnabled = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -122,7 +124,7 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(R.string.search_title);
 
-        final EditText input = new EditText(this);   // 🔧 已是 final
+        final EditText input = new EditText(this);
         input.setHint(R.string.search_hint);
         builder.setView(input);
 
@@ -141,9 +143,9 @@ public class MainActivity extends AppCompatActivity {
         builder.show();
     }
 
-    private void performSearch(String keyword) {   // keyword 参数本质是 final（未修改）
-        final List<Integer> matchedPositions = new ArrayList<>();      // 🔧 加 final
-        final List<String> matchedPreviews = new ArrayList<>();        // 🔧 加 final
+    private void performSearch(String keyword) {
+        final List<Integer> matchedPositions = new ArrayList<>();
+        final List<String> matchedPreviews = new ArrayList<>();
 
         for (int i = 0; i < messageList.size(); i++) {
             Message msg = messageList.get(i);
@@ -188,7 +190,8 @@ public class MainActivity extends AppCompatActivity {
         List<ChatRecord> records = dbHelper.getAllMessages();
         messageList.clear();
         for (ChatRecord record : records) {
-            messageList.add(new Message(record.getRole(), record.getContent()));
+            Message msg = new Message(record.getRole(), record.getContent(), record.getThinking());
+            messageList.add(msg);
         }
         if (adapter != null) {
             adapter.notifyDataSetChanged();
@@ -199,6 +202,7 @@ public class MainActivity extends AppCompatActivity {
         String apiKey = sharedPreferences.getString(KEY_API_KEY, "");
         String model = sharedPreferences.getString(KEY_MODEL, "llama3-70b-8192");
         String baseUrl = sharedPreferences.getString(KEY_BASE_URL, "https://api.groq.com/openai/v1");
+        deepThinkingEnabled = sharedPreferences.getBoolean(KEY_DEEP_THINKING, false);
         apiClient = new ApiClient(apiKey, model, baseUrl);
     }
 
@@ -211,7 +215,7 @@ public class MainActivity extends AppCompatActivity {
         animateDot(dot3, 400);
     }
 
-    private void animateDot(final TextView dot, final int delay) {   // 参数显式 final
+    private void animateDot(final TextView dot, final int delay) {
         dotHandler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -251,41 +255,44 @@ public class MainActivity extends AppCompatActivity {
             AccessibilityHelper helper = AccessibilityHelper.getInstance();
             CommandExecutor executor = new CommandExecutor(this);
             String result = executor.execute(userText, helper);
-            Message sysMsg = new Message("assistant", result);
+            Message sysMsg = new Message("assistant", result, "");
             messageList.add(sysMsg);
             adapter.notifyDataSetChanged();
-            dbHelper.insertMessage("assistant", result);
+            dbHelper.insertMessage("assistant", result, "");
             inputMessage.setText("");
             return;
         }
 
         // 正常 AI 对话流程
-        dbHelper.insertMessage("user", userText);
-        Message userMsg = new Message("user", userText);
+        dbHelper.insertMessage("user", userText, "");
+        Message userMsg = new Message("user", userText, "");
         messageList.add(userMsg);
         adapter.notifyDataSetChanged();
         inputMessage.setText("");
 
-        final Message aiMsg = new Message("assistant", "");
+        final Message aiMsg = new Message("assistant", "", "");
         messageList.add(aiMsg);
         adapter.notifyDataSetChanged();
         chatListView.setSelection(adapter.getCount() - 1);
 
         startThinkingAnimation();
 
-        final List<Message> history = new ArrayList<>();   // 🔧 加 final
+        final List<Message> history = new ArrayList<>();
         int start = Math.max(0, messageList.size() - 11);
         for (int i = start; i < messageList.size() - 1; i++) {
             history.add(messageList.get(i));
         }
 
-        apiClient.chatStream(history, userText, new ApiClient.StreamCallback() {
+        apiClient.chatStream(history, userText, deepThinkingEnabled, new ApiClient.DeepStreamCallback() {
             @Override
-            public void onChunk(final String partialText) {
+            public void onChunk(final String partialText, final String partialThinking) {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         aiMsg.setContent(partialText);
+                        if (partialThinking != null && !partialThinking.isEmpty()) {
+                            aiMsg.setThinking(partialThinking);
+                        }
                         adapter.notifyDataSetChanged();
                         chatListView.setSelection(adapter.getCount() - 1);
                     }
@@ -299,8 +306,10 @@ public class MainActivity extends AppCompatActivity {
                     public void run() {
                         stopThinkingAnimation();
                         String finalReply = aiMsg.getContent();
+                        String finalThinking = aiMsg.getThinking();
                         if (!finalReply.isEmpty()) {
-                            dbHelper.insertMessage("assistant", finalReply);
+                            dbHelper.insertMessage("assistant", finalReply,
+                                    finalThinking != null ? finalThinking : "");
                         } else {
                             messageList.remove(aiMsg);
                             adapter.notifyDataSetChanged();
@@ -316,9 +325,9 @@ public class MainActivity extends AppCompatActivity {
                     public void run() {
                         stopThinkingAnimation();
                         messageList.remove(aiMsg);
-                        String errMsg = "❌ 错误: " + error;
-                        dbHelper.insertMessage("assistant", errMsg);
-                        Message errorMsgObj = new Message("assistant", errMsg);
+                        String errMsg = "错误: " + error;
+                        dbHelper.insertMessage("assistant", errMsg, "");
+                        Message errorMsgObj = new Message("assistant", errMsg, "");
                         messageList.add(errorMsgObj);
                         adapter.notifyDataSetChanged();
                         chatListView.setSelection(adapter.getCount() - 1);

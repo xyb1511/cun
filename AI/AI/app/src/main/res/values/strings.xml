@@ -12,4 +12,12 @@
     <string name="search_hint">输入关键词搜索聊天记录</string>
     <string name="search_title">搜索消息</string>
     <string name="no_search_results">未找到匹配的消息</string>
+
+    <!-- 深度思考相关 -->
+    <string name="deep_thinking">深度思考</string>
+    <string name="deep_thinking_desc">开启后AI会展示思考推理过程</string>
+    <string name="thinking_label">💭 深度思考中...</string>
+    <string name="thinking_done">💭 思考过程</string>
+    <string name="thinking_expand">展开思考</string>
+    <string name="thinking_collapse">收起思考</string>
 </resources>

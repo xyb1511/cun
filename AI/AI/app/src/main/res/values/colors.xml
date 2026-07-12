@@ -20,4 +20,9 @@
 
     <!-- 输入框边框 -->
     <color name="inputBorder">#E0E0E0</color>
+
+    <!-- 思考气泡 -->
+    <color name="thinkingBg">#FFF8E1</color>
+    <color name="thinkingText">#666666</color>
+    <color name="thinkingLabel">#FF8C00</color>
 </resources>
