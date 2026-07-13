@@ -1,0 +1,6 @@
+android-sdk/
+llama.cpp/
+GGUFInference/.gradle/
+GGUFInference/apk-build/
+GGUFInference/build-native/
+*.zip
